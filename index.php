@@ -1,10 +1,15 @@
 <?php
 
-for($i = 1; $i <= 15; $i++){
-    echo "Kierros $i <br>";
+require 'apu.php';
 
-}
-echo "For-looppi on päättynyt! <br>";
-//i-muuttujan arvoa kasvatetaan yhdellä joka kierros, kunnes ehto toteutuu.
+$otsikko = 'Etusivu';
+
+require 'head.php';
 
 ?>
+
+<h1>Tervetuloa</h1>
+<p>Tämä sivu on pelkästään etusivun tekstiä. </p>
+
+
+<?php require 'footer.php'; ?>
