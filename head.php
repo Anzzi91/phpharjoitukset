@@ -6,13 +6,13 @@
 <html lang="fi">
     <head>
         <meta charset="UTF-8">
-        <title> <?= tarkista ($otsikko) ?> | Sivun otsikkoa ei löytynyt </title>
+        <title> <?= tarkista ($otsikko) ?> </title>
     </head>
     <body>
     <header>
         <nav>
             <a href="index.php">Etusivu</a>
-            <a href="tuotteet.php">Tuotteet</a>
+            <a href="lippu.php">Liput</a>
 
         </nav>
     </header>
