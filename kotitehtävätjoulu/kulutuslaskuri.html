@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kulutuslaskuri</title>
+</head>
+<body>
+    <form action="kulutuslaskuri.php" method="post">
+        <label for="polttoaine">Valitse polttoaine:</label>
+        <select id="polttoaine" name="polttoaine" required>
+            <option value="bensa">Bensa</option>
+            <option value="diesel">Diesel</option>
+        </select><br><br>
+
+        <label for="kulutus">Anna kulutus (litraa/100km):</label>
+        <input type="number" step="0.01" id="kulutus" name="kulutus" required><br><br>
+
+        <label for="matka">Anna matka (km):</label>
+        <input type="number" step="1" id="matka" name="matka" required><br><br>
+        
+        <label for="hinta">Anna polttoaineen hinta (€/litra):</label>
+        <input type="number" step="0.01" id="hinta" name="hinta" required><br><br>
+
+        <input type="submit" value="Laske polttoaineen kulutus">
+        
+    </form>
+    
+</body>
+</html>
