@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="fi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lämpötila</title>
+</head>
+<body>
+    <form action="muunna.php" method="post">
+        <label for="lampotila">Syötä lämpötila:</label>
+        <input type="number" id="lampotila" name="lampotila" step="0.1" required>
+        <input type="radio" name="suunta" value="c_f" required>
+        <label>Celsius → Fahrenheit</label>
+
+        <input type="radio" name="suunta" value="f_c">
+        <label>Fahrenheit → Celsius</label>
+        
+        <button type="submit">Muunna</button>
+    </form>
+
+    
+</body>
+</html>
