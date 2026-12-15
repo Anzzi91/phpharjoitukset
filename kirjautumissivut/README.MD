@@ -7,5 +7,5 @@ ulos.php
     .htaccess
     kayttajat.csv
 /inc
-    kayttajat.php
+    kayttajat.php  
     suojaus.php
