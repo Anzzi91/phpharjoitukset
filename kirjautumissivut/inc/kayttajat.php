@@ -32,6 +32,12 @@ function tarkistaKirjautuminen($tunnus, $salasana) {
 function lisaaKayttaja($tunnus, $salasana) {
     global $kayttajatiedosto;
 
+    $sisalto = file_exists($kayttajatiedosto) ? file_get_contents($kayttajatiedosto) : '';
+
+    if ($sisalto !== '' && substr($sisalto, -1) !== "\n") {
+        file_put_contents($kayttajatiedosto, "\n", FILE_APPEND);
+    }
+
     $rivi = $tunnus . ';' . hash('sha256', $salasana) . "\n";
     file_put_contents($kayttajatiedosto, $rivi, FILE_APPEND);
 }
