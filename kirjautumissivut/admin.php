@@ -26,11 +26,11 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
 }
 $kayttajat = lueKayttajat();
 
-<?
+?>
 
 <h1>Ylläpito</h1>
 <p>Olet kirjautunut tunnuksella: <strong><?= htmlspecialchars($_SESSION['kayttaja']) ?> </strong>
-< a href="ulos.php">Kirjaudu ulos</a></p>
+<a href="ulos.php">Kirjaudu ulos</a></p>
 
 <h2>Käyttäjät</h2>
 <ul>

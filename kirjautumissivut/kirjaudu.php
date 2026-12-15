@@ -10,7 +10,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tunnus = trim($_POST['tunnus'] ?? '');
     $salasana = $_POST['salasana'] ?? '';
 
-    if(tarkistaKirjautuminen($tunnus, $salasana)) {
+    if(tarkistaKirjautuminen($tunnus, $salasana)){
         session_regenerate_id(true);
         $_SESSION['kayttaja'] = $tunnus;
 
@@ -18,7 +18,7 @@ if($_SERVER['REQUEST_METHOD'] === 'POST') {
         exit;
     }
 }     
-else {
+elseif($virhe !== '') {
 $virhe = 'Väärä käyttäjätunnus tai salasana.';
 
 }

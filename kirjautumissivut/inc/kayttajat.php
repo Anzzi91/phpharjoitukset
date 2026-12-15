@@ -21,7 +21,7 @@ $rivit = file($kayttajatiedosto, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
 function tarkistaKirjautuminen($tunnus, $salasana) {
     $kayttajat = lueKayttajat();
 
-    if (isset($kayttajat[$tunnus])) {
+    if (!isset($kayttajat[$tunnus])) {
         return false;
 
     }
