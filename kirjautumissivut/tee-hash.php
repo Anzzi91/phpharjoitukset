@@ -1,4 +1,4 @@
-<?php 
+<?php
 
 $salasana = $_GET['salasana'] ?? '';
 ?>
@@ -11,10 +11,10 @@ $salasana = $_GET['salasana'] ?? '';
 </form>
 
 <?php if ($salasana !== '') { ?>
-    <p>sha256-tiiviste:</p>
-    <pre><?= hash('sha256', $salasana) ?></pre>
-    
-    <?php } ?>
+    <p>sha256-tiiviste</p>
+    <pre><?= hash('sha256', $salasana) ?> </pre>
+
+<?php } ?>
 
 
 

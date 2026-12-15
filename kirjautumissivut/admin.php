@@ -5,17 +5,18 @@ require 'inc/kayttajat.php';
 
 $virhe = '';
 
-if($_SERVER['REQUEST_METHOD'] === 'POST'){
+if($_SERVER['REQUEST_METHOD'] === 'POST') {
     $tunnus = trim($_POST['tunnus'] ?? '');
     $salasana = $_POST['salasana'] ?? '';
     $kayttajat = lueKayttajat();
 
-    if($tunnus === '' || str_contains($tunnus, ';')){
-        $virhe = 'Anna käyttäjätunnus, missä ei ole puolipistettä';
-    } elseif (isset($kayttajat[$tunnus])){
-        $virhe = 'Käyttäjätunnus on jo käytössä';
+    if($tunnus === '' || str_contains($tunnus, ';')) {
+        $virhe = 'Anna käyttäjätunnus, missä ei ole puolipistettä.';
+    
+    } elseif (isset($kayttajat[$tunnus])) {
+        $virhe = 'Käyttäjätunnus on jo käytössä.';
     } elseif (strlen($salasana) < 8) {
-        $virhe = 'Salasana on liian lyhyt, pitää olla vähintään 8-merkkiä';
+        $virhe = 'Salasana on liian lyhyt,pitää olla vähintään 8 merkkiä.';
     } else {
         lisaaKayttaja($tunnus, $salasana);
         header('Location: admin.php');
@@ -23,29 +24,28 @@ if($_SERVER['REQUEST_METHOD'] === 'POST'){
     }
 
 }
-
 $kayttajat = lueKayttajat();
 
-?>
+<?
 
-<h1>Ylläpito </h1>
-<p>Olet kirjautunut tunnuksella <strong><?= htmlspecialchars($_SESSION['kayttaja']) ?> </strong>
-<a href="ulos.php">Kirjaudu ulos </a></p>
-
+<h1>Ylläpito</h1>
+<p>Olet kirjautunut tunnuksella: <strong><?= htmlspecialchars($_SESSION['kayttaja']) ?> </strong>
+< a href="ulos.php">Kirjaudu ulos</a></p>
 
 <h2>Käyttäjät</h2>
-<ul> 
+<ul>
     <?php foreach ($kayttajat as $tunnus => $tiiviste) { ?>
-
-        <li><?= htmlspecialchars($tunnus) ?></li>
+    
+    <li><?= htmlspecialchars($tunnus) ?> </li>
 <?php } ?>
 </ul>
 
 <h2>Lisää käyttäjä </h2>
 
 <?php if ($virhe !== '') { ?>
+    <p> <strong><?= htmlspecialchars($virhe) ?> </strong> </p>
 
-    <p><strong><?= htmlspecialchars($virhe) ?></strong></p>
+
 <?php } ?>
 
 <form method="post">
@@ -53,3 +53,4 @@ $kayttajat = lueKayttajat();
     <p><label>Salasana: <input type="password" name="salasana"></label></p>
     <button>Lisää</button>
 </form>
+    
